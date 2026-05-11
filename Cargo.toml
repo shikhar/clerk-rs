@@ -42,7 +42,7 @@ serde_derive = "^1.0"
 serde_json = "^1.0"
 url = "^2.2"
 regex = "1.10.6"
-jsonwebtoken = "9.3.0"
+jsonwebtoken = { version = "10.4.0", default-features = false, features = ["use_pem"] }
 futures-util = "0.3.28"
 actix-rt = { version = "2.10.0", optional = true }
 actix-web = { version = "4.9.0", optional = true }
@@ -69,7 +69,9 @@ rsa = "0.9.6"
 tokio = { version = "1.39.3", features = ["full"] }
 
 [features]
-default = ["rustls-tls"]
+default = ["rustls-tls", "rust-crypto"]
+aws-lc-rs = ["jsonwebtoken/aws_lc_rs"]
+rust-crypto = ["jsonwebtoken/rust_crypto"]
 native-tls = ["reqwest/native-tls"]
 rustls-tls = ["reqwest/rustls-tls"]
 actix = ["dep:actix-rt", "dep:actix-web"]
